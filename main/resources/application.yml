@@ -1,0 +1,31 @@
+mybatis:
+#  mapper-locations: classpath:mapper/*.xml  # XML映射文件位置
+  type-aliases-package: com.Haoea.projectDemo.pojo    # 实体类包路径
+  configuration:
+    map-underscore-to-camel-case: true      # 开启自动驼峰命名转换
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 打印SQL日志
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 50MB      # 单个文件最大大小
+      max-request-size: 100MB  # 整个请求最大大小
+  datasource:
+    username: root
+    password: 20041117sL
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/oisl?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false
+  data:
+    redis:
+      host: 192.168.140.130
+      password: 20041117sL
+      port: 6379
+server:
+  port: 8082
+
+logging:
+  pattern:
+    dateformat: yyyy-MM-dd / HH:mm:ss.SSS
+  level:
+    root: info
+

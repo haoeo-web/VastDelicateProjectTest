@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- namespace 必须对应 Mapper 接口的全限定名 -->
+<mapper namespace="com.Haoea.projectDemo.Mapper.ArticleMapper">
+
+    <select id="findListByPage" resultType="article">
+        select * from article
+        <where>
+            <if test="categoryId!=null">
+                and category_id=#{categoryId}
+            </if>
+            <if test="state!=null">
+                and state=#{state}
+            </if>
+                and create_user=#{userId}
+        </where>
+    </select>
+
+    <select id="findPostByPage" resultType="article">
+        select * from article
+        <where>
+            <if test="categoryId!=null">
+                and category_id=#{categoryId}
+            </if>
+            and state='已发布'
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+</mapper>
